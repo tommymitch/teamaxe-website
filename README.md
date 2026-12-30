@@ -19,7 +19,11 @@ Then rebuild:
 This needs the lab website in a folder called `micalab-website` next to this one. Run it again
 when a project picture or paper changes on the lab site.
 
-## Before going live
+## Deploying
 
-- Remove the `noindex` line from `template.html` and rebuild.
-- Redirect `/publications/...` to the same path on micalab.org, so old PDF links keep working.
+Run `./deploy.sh` in the Terminal app. It rebuilds the page, lists what would change on the
+server and asks before doing anything. It deletes server files that aren't in this repo.
+`./deploy.sh --dry-run` only shows the list.
+
+`.htaccess` sends old `/publications/...` links to the same path on micalab.org, and
+everything else to https://www.teamaxe.co.uk.

@@ -1,0 +1,9 @@
+RewriteEngine On
+
+# The papers now live on the mica lab site, at the same paths
+RewriteRule ^publications/(.*)$ https://micalab.org/publications/$1 [R=301,L]
+
+# One address for the site: https://www.teamaxe.co.uk
+RewriteCond %{SERVER_PORT} !=443 [OR]
+RewriteCond %{HTTP_HOST} ^teamaxe\.co\.uk$ [NC]
+RewriteRule ^(.*)$ https://www.teamaxe.co.uk/$1 [R=301,L]
